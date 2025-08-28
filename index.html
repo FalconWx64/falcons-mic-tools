@@ -1,0 +1,71 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Live Mic Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "nipplejs": "https://esm.sh/nipplejs@0.8.0"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="container">
+    <h1>Live Mic Monitor</h1>
+
+    <section class="controls">
+      <div class="row">
+        <label for="inputSelect">Microphone</label>
+        <select id="inputSelect"></select>
+        <button id="refreshInputs" title="Refresh device list">↻</button>
+      </div>
+
+      <div class="row">
+        <label for="outputSelect">Output</label>
+        <select id="outputSelect"></select>
+        <button id="testOutput" title="Play test tone on selected output">Test</button>
+      </div>
+
+      <div class="row">
+        <label for="gain">Volume</label>
+        <input id="gain" type="range" min="0" max="2" step="0.01" value="1">
+        <span id="gainVal">1.00</span>
+      </div>
+
+      <div class="row">
+        <label for="latency">Latency Hint</label>
+        <select id="latency">
+          <option value="interactive">Interactive</option>
+          <option value="playback">Playback</option>
+          <option value="balanced" selected>Balanced</option>
+        </select>
+      </div>
+
+      <div class="row buttons">
+        <button id="start">Start</button>
+        <button id="stop" disabled>Stop</button>
+        <button id="mute" disabled>Mute</button>
+      </div>
+    </section>
+
+    <section class="monitor">
+      <div class="meter">
+        <div class="meter-fill" id="meterFill" style="width:0%"></div>
+      </div>
+      <p id="status">Idle</p>
+      <audio id="monitor" autoplay playsinline></audio>
+    </section>
+
+    <footer>
+      <small>Uses getUserMedia, Web Audio API. Output device selection requires setSinkId support (Chrome/Edge/Opera).</small>
+    </footer>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
